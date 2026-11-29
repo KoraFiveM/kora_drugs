@@ -58,7 +58,7 @@ local function getSellableItem(src)
     local cfg = settings()
     local item
     for name in pairs(cfg.pricing) do
-        if exports['qb-inventory']:HasItem(src, name) then
+        if Kora.bridge.hasItem(src, name) then
             item = exports.kora_core:getItemByName(src, name)
             break
         end
@@ -103,7 +103,7 @@ RegisterNetEvent('kora_drugs:sellToBuyer', function(netId)
     if not sellData then return end
     if hasSale[src] and hasSale[src][buyer] then return end
     inProgress[src] = nil
-    if exports['qb-inventory']:RemoveItem(src, sellData.item, sellData.amount) then
+    if Kora.bridge.removeItem(src, sellData.item, sellData.amount) then
         local total = sellData.total
         exports.kora_core:addMoney(src, 'cash', total)
         hasSale[src] = hasSale[src] or {}
