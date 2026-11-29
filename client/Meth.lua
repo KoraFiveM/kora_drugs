@@ -208,13 +208,7 @@ local bagPropGroups = {
 	},
 }
 local function loadParticle(dict)
-    if not HasNamedPtfxAssetLoaded(dict) then
-        RequestNamedPtfxAsset(dict)
-    end
-    while not HasNamedPtfxAssetLoaded(dict) do
-        Wait(0)
-    end
-    SetPtfxAssetNextCall(dict)
+    if Kora.stream.loadPtfx(dict) then SetPtfxAssetNextCall(dict) end
 end
 
 local function heatingMeth(coords)
