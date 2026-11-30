@@ -146,7 +146,7 @@ function hasItems(src, itemList)
     if #itemList == 0 then return true end
     local hasAll = true
     for _, item in pairs(itemList) do
-        if not exports['qb-inventory']:HasItem(src, item.item, item.amount) then
+        if not Kora.bridge.hasItem(src, item.item, item.amount) then
             hasAll = false
             Kora.bridge.sendNotify(src, { title = Kora.lang('Drugs.title'), message = Kora.lang('Functions.no_items', item.amount, item.item), type = 'error' })
         end
@@ -158,12 +158,12 @@ function craft(src, recipe, meta)
     local give = recipe.give or {}
     if not hasItems(src, give) then return end
     for _, item in pairs(give) do
-        if not item.keep and not exports['qb-inventory']:RemoveItem(src, item.item, item.amount) then
+        if not item.keep and not Kora.bridge.removeItem(src, item.item, item.amount) then
             return
         end
     end
     if not recipe.receive or not recipe.receive.item then return true end
-    return exports['qb-inventory']:AddItem(src, recipe.receive.item, recipe.receive.amount, nil, meta)
+    return Kora.bridge.addItem(src, recipe.receive.item, recipe.receive.amount, nil, meta)
 end
 
 function RegisterLabTeleport(name, drug, step)

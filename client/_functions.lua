@@ -7,7 +7,7 @@ local Busy = false
 function itemCheck(recipe)
     local hasAll = true
     for _, v in pairs(recipe.give) do
-        if not exports['qb-inventory']:HasItem(v.item, v.amount) then
+        if not Kora.bridge.hasItem(v.item, v.amount) then
             hasAll = false
             local itemData = exports.kora_core:getShared('items', v.item)
             Kora.bridge.sendNotify({ title = Kora.lang('Drugs.title'), message = Kora.lang('Functions.no_items', v.amount, itemData and itemData.label or v.item), type = 'error' })
