@@ -1,6 +1,6 @@
 # kora_drugs agent guide
 
-`kora_drugs` is the Kora drugs resource (a rewrite of `qb-drugs`): plant picking and recipe-driven processing steps stored in the `kora_drugs` table, an admin Drug Creator NUI (`/drugCreator`), NPC corner selling (`/cornerSell`) and dealers with shops and deliveries. Layout: `fxmanifest.lua`, `shared/` (config, constants, dealer defaults, recipe loader, craft steps), `server/` (schema, helpers, steps, crafting, plants, weed, meth, corner selling, dealers, creator), `client/` (targets, plants, labs, meth, corner selling, dealers, creator UI), `fft_hooks*.lua` (optional test hooks), `test/` (offline Lua tests) and `tests/` (kora_qa features).
+`kora_drugs` is the Kora drugs resource (a rewrite of `qb-drugs`): plant picking and recipe-driven processing steps stored in the `kora_drugs` table, an admin Drug Creator NUI (`/drugCreator`), NPC corner selling (`/cornerSell`) and dealers with shops and deliveries. Layout: `fxmanifest.lua`, `shared/` (config, constants, dealer defaults, recipe loader, craft steps), `server/` (schema, helpers, steps, crafting, plants, weed, meth, corner selling, dealers, creator), `client/` (targets, plants, labs, meth, corner selling, dealers, creator UI), `fft_hooks*.lua` (optional test hooks), `.workspace/test/` (offline Lua tests) and `tests/` (kora_qa features).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

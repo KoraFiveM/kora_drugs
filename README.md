@@ -38,7 +38,7 @@ Drug production, corner selling and dealers for the Kora framework, with an in-g
 
 Edit `shared/config.lua`, `constants.lua`, `recipes.lua`, `steps.lua`; most settings are managed live in the creator. Grant admins the ACE that `/drugCreator` needs. See [docs/configuration.md](docs/configuration.md) and [docs/items.md](docs/items.md) for the items to define.
 
-Run `bash test/run.sh` for the Lua tests.
+Run `bash .workspace/test/run.sh` for the Lua tests.
 
 Full documentation: [docs/](docs/index.md).
 

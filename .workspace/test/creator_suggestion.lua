@@ -1,4 +1,4 @@
--- Run from kora_drugs: lua test/creator_suggestion.lua
+-- Run from kora_drugs: lua .workspace/test/creator_suggestion.lua
 local sent = {}
 local admins = { [1] = true }
 local players = { "1", "2" }

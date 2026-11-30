@@ -1,4 +1,4 @@
--- Run from kora_drugs: lua test/legacy_dealers.lua. Exercises state and reward boundaries, not connected gameplay.
+-- Run from kora_drugs: lua .workspace/test/legacy_dealers.lua. Exercises state and reward boundaries, not connected gameplay.
 local function clone(value)
     if type(value) ~= 'table' then return value end
     local out = {}; for k,v in pairs(value) do out[k] = clone(v) end; return out

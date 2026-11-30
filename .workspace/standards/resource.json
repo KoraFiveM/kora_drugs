@@ -40,17 +40,17 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/creator_cache.lua",
-      "test/creator_suggestion.lua",
-      "test/legacy_dealers.lua",
-      "test/legacy_dealers_client.lua",
-      "test/storage.lua"
+      ".workspace/test/creator_cache.lua",
+      ".workspace/test/creator_suggestion.lua",
+      ".workspace/test/legacy_dealers.lua",
+      ".workspace/test/legacy_dealers_client.lua",
+      ".workspace/test/storage.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",

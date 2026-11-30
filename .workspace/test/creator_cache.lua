@@ -1,4 +1,4 @@
--- Run from kora_drugs: lua test/creator_cache.lua
+-- Run from kora_drugs: lua .workspace/test/creator_cache.lua
 local now = 0
 local updates = 0
 Kora = { sql = {
