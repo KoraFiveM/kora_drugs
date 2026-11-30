@@ -89,3 +89,13 @@ The `kora_drugs`, `kora_drugs_deliveries` and `dealers` tables are created and k
 Run `bash test/run.sh` for controlled Lua tests of authority, replay, error recovery, admin persistence and client cleanup. These tests do not establish connected-client gameplay parity, mail delivery, UI presentation or actual database crash recovery. The isolated FXServer/MariaDB suite records those independently.
 
 Full documentation: see [docs/](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_core`, `kora_sql`, `kora_inventory`, `kora_target`.
+3. Add `ensure kora_drugs` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `shared/config.lua`. Debug output is off by default.
