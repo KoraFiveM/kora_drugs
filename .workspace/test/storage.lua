@@ -1,4 +1,4 @@
--- Run from kora_drugs: lua test/storage.lua
+-- Run from kora_drugs: lua .workspace/test/storage.lua
 local ensured, ready, failure = {}, true, nil
 Kora = { sql = {
     NULL = '\0kora_sql:null\0',

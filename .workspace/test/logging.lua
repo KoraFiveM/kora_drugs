@@ -1,4 +1,4 @@
--- Run from kora_drugs: lua test/logging.lua
+-- Run from kora_drugs: lua .workspace/test/logging.lua
 -- Migrated diagnostics: a schema warning and the repeated-cooldown error must reach Kora.logging
 -- with the expected level, a stable event name, static message and details in fields.
 local logged = {}
