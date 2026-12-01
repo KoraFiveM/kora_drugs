@@ -94,7 +94,7 @@ An admin-only NUI tool (`kora_drugs:creator` app, opened by the command below) t
 
 ## Feature reference (from the code)
 
-Everything here is derived from the code. Locations, labels, recipes and prices are not hard coded: they come from rows in the `kora_drugs` table, edited through the [Drug Creator](./creator.md). On a fresh install nothing is placed until an admin creates it or `Config.storage.exampleData` is enabled (see [Configuration](./configuration.md)).
+Everything here is derived from the code. Locations, labels, recipes and prices are not hard coded: they come from rows in the `kora_drugs` table, edited through the [Drug Creator](./creator.md). A fresh table starts with the bundled examples unless `Config.storage.exampleData` is disabled before creation. Admins can add, edit, or delete steps without restart restoring the examples.
 
 ### Steps
 

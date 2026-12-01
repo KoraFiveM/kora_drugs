@@ -56,8 +56,9 @@ end
 
 local function getSellableItem(src)
     local cfg = settings()
+    local pricing = cfg and cfg.pricing
     local item
-    for name in pairs(cfg.pricing) do
+    for name in pairs(type(pricing) == 'table' and pricing or {}) do
         if Kora.bridge.hasItem(src, name) then
             item = exports.kora_core:getItemByName(src, name)
             break
@@ -69,7 +70,7 @@ local function getSellableItem(src)
     end
 
     local info = item.info or {}
-    local singlePrice = cfg.pricing[item.name]
+    local singlePrice = pricing[item.name]
     if weedItems[item.name] and cfg.weedPercentAdjustable ~= false then
         singlePrice = calculateWeedPrice(item.name, info.thc, info.cbd, cfg)
     end

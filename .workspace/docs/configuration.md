@@ -15,7 +15,7 @@ Defined with `Kora.config.define`, so the values can also be changed through the
 | --- | --- | --- | --- | --- |
 | `creator.cacheSeconds` | integer 0 to 600 | `30` | yes | How long the server reuses the data it sends when an admin opens `/drugCreator`. Any creator save clears it at once. `0` disables the cache. |
 | `creator.chatSuggestion` | boolean | `true` | yes | Shows `/drugCreator` in the chat suggestion list, only to players who pass the admin check. |
-| `storage.exampleData` | boolean | `false` | no | Adds the bundled example rows to `kora_drugs` on start. Existing rows are left alone. Leave it off once your own steps exist, otherwise a step you delete is added back on the next start. |
+| `storage.exampleData` | boolean | `true` | no | Adds bundled examples only when `kora_drugs` is first created. Set it to `false` before first start for an empty table. |
 
 ## `shared/constants.lua`
 
