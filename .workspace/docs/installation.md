@@ -36,7 +36,7 @@ Kora Drugs is the drug production and dealing stack: pickable raw plants, multi-
 
 3. **Let it create its own tables** — On first boot the resource calls `Kora.sql.ensureTables` for three tables: `kora_drugs` (one row per step, e.g. `Cocaine:lab`, `Weed:pick`, `Recipes:settings`), `kora_drugs_deliveries` (legacy dealer delivery state) and `dealers` (legacy dealer NPC roster). Every server script waits on `KoraDrugsAwaitStorage()` before it reads these tables, so a blank database does not race a cold start.
 
-4. **Decide on example data** — With `Config.storage.exampleData` left `false` (default) the resource starts with no steps configured at all — open `/drugCreator` as an admin to set up locations, recipes and corner-selling prices. Turn it on only once to seed the bundled example locations (weed/cocaine/heroin/meth labs and picking spots); turn it back off afterwards, otherwise a step you delete in the creator is re-added on the next start.
+4. **Decide on example data before first start.** Bundled examples are added only when `kora_drugs` is first created. Set `Config.storage.exampleData` to `false` before creation to start empty and build your own steps in `/drugCreator`. Restarts leave existing tables and deletions alone.
 
    ```lua title="shared/config.lua"
    storage = Kora.config.object({
@@ -92,7 +92,7 @@ Optional: `bob74_ipl` (cocaine and meth lab interiors), `kora_phone` or `qb-phon
 3. Make sure every item the recipes, plants and corner prices use exists in the `kora_core` shared items. See [Items](./items.md).
 4. Choose how to get content:
    - build it yourself in `/drugCreator` (see [Drug Creator](./creator.md)), or
-   - set `Config.storage.exampleData = true` once to load the bundled example steps (see [Configuration](./configuration.md)).
+   - leave `Config.storage.exampleData` enabled before first start to load the bundled steps when the table is created (see [Configuration](./configuration.md)).
 5. Grant admins the `command` ACE so they can use the creator and dealer commands (see [Permissions](./permissions.md)).
 6. Create dealers in game with `/newdealer` if you want them (see [Commands](./commands.md)).
 

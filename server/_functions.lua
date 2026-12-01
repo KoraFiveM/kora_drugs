@@ -201,10 +201,10 @@ function RegisterLabTeleport(name, drug, step)
     end)
 end
 
--- Create storage before the other server scripts read it; the example rows stay opt-in.
+-- Create storage before the other server scripts read it. Examples can be skipped on a fresh install.
 local sqlReady, sqlError = Kora.sql.ready()
 assert(sqlReady, sqlError)
-if not (Config and Config.storage and Config.storage.exampleData == true) then KoraDrugsSchema[1].seed = nil end
+if Config and Config.storage and Config.storage.exampleData == false then KoraDrugsSchema[1].seed = nil end
 local reports, schemaError = Kora.sql.ensureTables(KoraDrugsSchema)
 assert(reports ~= nil, schemaError or 'kora_drugs: could not create storage')
 for _, report in ipairs(reports) do

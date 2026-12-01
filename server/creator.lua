@@ -608,8 +608,8 @@ end
 -- Event types. Each entry says how an event's data and locations are made, cleaned and read.
 --   permanent       can never be deleted
 --   fixedLocations  the position is fixed; the creator cannot change it
---   seedLocations   the row is created with these when it does not exist
---   fillLocations   an existing row without a position gets seedLocations
+--   seedLocations   default positions for an explicitly restored event
+--   fillLocations   restore can fill these positions if the row has none
 
 local function labEvent(seedLocations)
     local defaults, clean = textRules({ enterTarget = 'Enter Lab', exitTarget = 'Exit Lab' })
@@ -1063,9 +1063,8 @@ adminCallback('kora_drugs:creator:custom:event:delete', function(_, step)
     return customPayload()
 end)
 
--- Creates (or fills in) the row of an event that has a fixed or known first position. A row that is
--- already complete is left alone.
-local function seedEvent(step, kind)
+-- Restores a fixed or default location when an admin explicitly restores an event.
+local function restoreEventDefaults(step, kind)
     local initial = kind.fixedLocations or kind.seedLocations
     if not initial then return end
 
@@ -1119,25 +1118,9 @@ adminCallback('kora_drugs:creator:event:restore', function(_, step)
     end)
     if not payload then return fail(err) end
 
-    pcall(seedEvent, step, eventTypes[step]) -- events with a fixed position get their row back right away
+    pcall(restoreEventDefaults, step, eventTypes[step])
     ReloadEvents(step)
     return payload
-end)
-
-CreateThread(function()
-    Wait(1000)
-    while GetResourceState('kora_sql') ~= 'started' do Wait(500) end
-
-    local removed = {}
-    local registryOk, registry = pcall(customRegistry)
-    for _, step in ipairs(registryOk and registry.removed or {}) do removed[step] = true end
-
-    for step, kind in pairs(eventTypes) do
-        if not removed[step] then
-            local ok, err = pcall(seedEvent, step, kind)
-            if not ok then Kora.logging.error('creator.event_setup_failed', 'Could not set up an event', { step = step, error = tostring(err) }) end
-        end
-    end
 end)
 
 -- Everything the creator shows when it opens, in one callback. The four pages load side by side.

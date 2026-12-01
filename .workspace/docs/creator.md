@@ -34,9 +34,9 @@ Each built-in step has a page with target label and icon, progress label, time (
 - **Labs** (`Cocaine:lab`, `Weed:lab`, `Meth:tele`) - entrances with `enter` door, shared `exit`, optional `gang` (letters, digits, `_`, `-`, up to 32). Permanent: cannot be deleted.
 - **Point steps** (`Cocaine:powder`, `Crack:cook`, `Crack:bagging`, `Heroin:drying`, `Heroin:vials`, `Heroin:syringe`, `Weed:drying`, `Weed:breakNugs`, `Weed:bagWeed`) - target points, optionally with a prop object and gang.
 - **Fixed steps** (`Cocaine:cutting`, `Cocaine:bagging`) - text only; the position is fixed in code.
-- **Meth stations** (`Meth:pour`, `Meth:heat`, `Meth:smash`, `Meth:bag`) - one position each with offset, rotation, size, bucket or explosion where relevant; defaults are seeded.
+- **Meth stations** (`Meth:pour`, `Meth:heat`, `Meth:smash`, `Meth:bag`) - one position each with offset, rotation, size, bucket or explosion where relevant; the editor offers default positions when an admin configures or restores a station.
 
-Steps with a recipe store the chosen recipe id in `data.recipe`. Built-in steps other than the permanent ones can be deleted; the step is then remembered in `Custom:settings.removed` so it is not re-created on start, and can be restored.
+Steps with a recipe store the chosen recipe id in `data.recipe`. Built-in steps other than the permanent ones can be deleted; the step is then remembered in `Custom:settings.removed` to keep it hidden in the creator until an admin restores it.
 
 ## Cornerselling
 

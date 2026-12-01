@@ -18,7 +18,7 @@ One row per step, `utf8mb3`.
 | `locations` | longtext | JSON: a list of locations, or a single object for fixed steps |
 | `data` | longtext | JSON settings of the step |
 
-Written by the creator (`INSERT` or `UPDATE` by `step`, `DELETE` on removal). When `Config.storage.exampleData` is on, the bundled rows are inserted if missing.
+Written by the creator (`INSERT` or `UPDATE` by `step`, `DELETE` on removal). The bundled examples are inserted only when the table is created, unless `Config.storage.exampleData` is disabled. A restart leaves edited and deleted rows as they are, even if the table is empty.
 
 ## `kora_drugs_deliveries`
 

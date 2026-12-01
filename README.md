@@ -34,6 +34,8 @@ Drug production, corner selling and dealers for the Kora framework, with an in-g
 2. Start the requirements first, then `kora_drugs`. Tables (`kora_drugs`, `kora_drugs_deliveries`, `dealers`) are created automatically by `kora_sql`.
 3. Add `ensure kora_drugs` to your `server.cfg` if you are not using the installer.
 
+Bundled examples are added only when the `kora_drugs` table is first created. Set `Config.storage.exampleData = false` before first start to begin with an empty table. Deleted rows stay deleted across restarts.
+
 ## Configuration
 
 Edit `shared/config.lua`, `constants.lua`, `recipes.lua`, `steps.lua`; most settings are managed live in the creator. Grant admins the ACE that `/drugCreator` needs. See [docs/configuration.md](.workspace/docs/configuration.md) and [docs/items.md](.workspace/docs/items.md) for the items to define.
