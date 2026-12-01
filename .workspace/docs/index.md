@@ -38,6 +38,6 @@ Current version: see `version` in `fxmanifest.lua`.
 | `shared/` | Config (`config.lua`), constants, dealer defaults, recipe loader, craft step table |
 | `server/` | Storage schema, helpers, step reload (`events.lua`), crafting, plants, weed, meth, corner selling, dealers, creator |
 | `client/` | Targets and zones, plant props, lab teleports, meth minigame, corner selling, dealers, creator UI |
-| `fft_hooks.lua`, `fft_hooks_server.lua` | Optional test hooks, inert unless the `fft_kora_hooks` convar is `true` |
+| `client/fft_hooks.lua`, `server/fft_hooks_server.lua` | Optional test hooks, inert unless the `fft_kora_hooks` convar is `true` |
 | `.workspace/test/` | Offline Lua tests (`bash .workspace/test/run.sh`) |
 | `tests/` | `kora_qa` feature files (registered with `qa_feature`) |
