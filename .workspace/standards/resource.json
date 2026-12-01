@@ -11,11 +11,11 @@
       "client/creator.lua",
       "client/legacy_dealers.lua",
       "client/plantSpawns.lua",
-      "fft_hooks.lua"
+      "client/fft_hooks.lua"
     ],
     "server": [
-      "fft_hooks_server.lua",
-      "kora_versioncheck.lua",
+      "server/fft_hooks_server.lua",
+      "server/kora_versioncheck.lua",
       "server/_functions.lua",
       "server/Cocaine.lua",
       "server/Cornerselling.lua",
