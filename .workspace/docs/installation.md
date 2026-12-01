@@ -100,5 +100,4 @@ Optional: `bob74_ipl` (cocaine and meth lab interiors), `kora_phone` or `qb-phon
 
 
 - `bash .workspace/test/run.sh` runs the offline Lua tests in `.workspace/test/` (dealers, creator cache, suggestion, storage). They do not start FiveM or touch a real database.
-- `tests/checklist-crime.feature` holds `kora_qa` scenarios (`qa_feature 'tests/*.feature'`).
 - `client/fft_hooks.lua` and `server/fft_hooks_server.lua` are loaded last and return immediately unless `setr fft_kora_hooks true` is set and the `fft` runner is started. They expose `fftVersion` and `fftAction` exports for the test runner only.

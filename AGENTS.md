@@ -1,6 +1,6 @@
 # kora_drugs agent guide
 
-`kora_drugs` is the Kora drugs resource (a rewrite of `qb-drugs`): plant picking and recipe-driven processing steps stored in the `kora_drugs` table, an admin Drug Creator NUI (`/drugCreator`), NPC corner selling (`/cornerSell`) and dealers with shops and deliveries. Layout: `fxmanifest.lua`, `shared/` (config, constants, dealer defaults, recipe loader, craft steps), `server/` (schema, helpers, steps, crafting, plants, weed, meth, corner selling, dealers, creator), `client/` (targets, plants, labs, meth, corner selling, dealers, creator UI), `fft_hooks*.lua` (optional test hooks), `.workspace/test/` (offline Lua tests) and `.workspace/qa/` (kora_qa features).
+`kora_drugs` is the Kora drugs resource (a rewrite of `qb-drugs`): plant picking and recipe-driven processing steps stored in the `kora_drugs` table, an admin Drug Creator NUI (`/drugCreator`), NPC corner selling (`/cornerSell`) and dealers with shops and deliveries. Layout: `fxmanifest.lua`, `shared/` (config, constants, dealer defaults, recipe loader, craft steps), `server/` (schema, helpers, steps, crafting, plants, weed, meth, corner selling, dealers, creator), `client/` (targets, plants, labs, meth, corner selling, dealers, creator UI), `fft_hooks*.lua` (optional test hooks), `.workspace/test/` (offline Lua tests).
 
 ## Documentation
 
