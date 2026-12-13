@@ -32,14 +32,18 @@ end
 local function settings()
     local entry = Drugs and Drugs.CornerSelling and Drugs.CornerSelling.settings
     local data = entry and entry.data
-    if type(data) == 'table' and type(data.pricing) == 'table' then return data end
+    if type(data) == 'table' and type(data.pricing) == 'table' then
+        return data
+    end
     return CornerSelling
 end
 
 local function calculateWeedPrice(item, thc, cbd, cfg)
     local basePrice = cfg.pricing[item]
     thc, cbd = percentNumber(thc), percentNumber(cbd)
-    if not thc or not cbd then return basePrice end
+    if not thc or not cbd then
+        return basePrice
+    end
 
     local thcQuality = (thc - THC.min) / (THC.max - THC.min)
     local cbdQuality = (cbd - CBD.min) / (CBD.max - CBD.min)
@@ -65,7 +69,10 @@ local function getSellableItem(src)
         end
     end
     if not item then
-        Kora.bridge.sendNotify(src, {title = Kora.lang('Drugs.title'), message = Kora.lang('CornerSelling.no_items'), type = 'error'})
+        Kora.bridge.sendNotify(
+            src,
+            { title = Kora.lang('Drugs.title'), message = Kora.lang('CornerSelling.no_items'), type = 'error' }
+        )
         return false
     end
 
@@ -99,10 +106,16 @@ RegisterNetEvent('kora_drugs:sellToBuyer', function(netId)
         entityType = 'ped',
         maxDistance = 5.0,
     })
-    if not buyer then return end
+    if not buyer then
+        return
+    end
     local sellData = inProgress[src]
-    if not sellData then return end
-    if hasSale[src] and hasSale[src][buyer] then return end
+    if not sellData then
+        return
+    end
+    if hasSale[src] and hasSale[src][buyer] then
+        return
+    end
     inProgress[src] = nil
     if Kora.bridge.removeItem(src, sellData.item, sellData.amount) then
         local total = sellData.total

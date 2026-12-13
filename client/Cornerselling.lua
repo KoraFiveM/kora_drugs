@@ -9,15 +9,17 @@ local function handShake(initiatorPed, receiverPed, onFinished)
     if not DoesEntityExist(initiatorPed) or not DoesEntityExist(receiverPed) then
         return
     end
-    Kora.stream.loadAnimDict("mp_ped_interaction")
+    Kora.stream.loadAnimDict('mp_ped_interaction')
     ClearPedTasks(initiatorPed)
     ClearPedTasks(receiverPed)
 
-    TaskPlayAnim(initiatorPed, "mp_ped_interaction", 'handshake_guy_a', 8.0, -8.0, 3000, 0, 0, false, false, false)
-    TaskPlayAnim(receiverPed, "mp_ped_interaction", 'handshake_guy_b', 8.0, -8.0, 3000, 0, 0, false, false, false)
+    TaskPlayAnim(initiatorPed, 'mp_ped_interaction', 'handshake_guy_a', 8.0, -8.0, 3000, 0, 0, false, false, false)
+    TaskPlayAnim(receiverPed, 'mp_ped_interaction', 'handshake_guy_b', 8.0, -8.0, 3000, 0, 0, false, false, false)
     SetTimeout(3000, function()
-        RemoveAnimDict("mp_ped_interaction")
-        if onFinished then onFinished() end
+        RemoveAnimDict('mp_ped_interaction')
+        if onFinished then
+            onFinished()
+        end
     end)
 end
 
@@ -33,7 +35,14 @@ Kora.nui.registerApp({
     height = 350,
     placement = 'right',
     defaultView = 'offer',
-    navigation = { { id = 'offer', label = Kora.lang('CornerSelling.offer'), icon = 'DollarSign', content = { title = Kora.lang('CornerSelling.offer'), blocks = {} } } },
+    navigation = {
+        {
+            id = 'offer',
+            label = Kora.lang('CornerSelling.offer'),
+            icon = 'DollarSign',
+            content = { title = Kora.lang('CornerSelling.offer'), blocks = {} },
+        },
+    },
     onAction = function(actionId)
         if actionId == 'offer:accept' then
             offerAccepted = true
@@ -53,25 +62,46 @@ local function openOffer(deal)
     Kora.nui.updateApp(OFFER_APP_ID, {
         navigation = {
             {
-                id = 'offer', label = title, icon = 'DollarSign',
+                id = 'offer',
+                label = title,
+                icon = 'DollarSign',
                 content = {
                     title = title,
                     blocks = {
                         {
-                            type = 'list', id = 'offer-card', layout = 'cards', columns = 1,
+                            type = 'list',
+                            id = 'offer-card',
+                            layout = 'cards',
+                            columns = 1,
                             items = {
                                 {
                                     id = deal.item,
                                     label = deal.itemLabel,
                                     image = deal.img,
                                     metadata = {
-                                        { label = Kora.lang('CornerSelling.price'), value = ('$%d'):format(math.floor(deal.singlePrice)) },
+                                        {
+                                            label = Kora.lang('CornerSelling.price'),
+                                            value = ('$%d'):format(math.floor(deal.singlePrice)),
+                                        },
                                         { label = Kora.lang('CornerSelling.amount'), value = tostring(deal.amount) },
-                                        { label = Kora.lang('CornerSelling.total'), value = ('$%d'):format(math.floor(deal.total)) }
+                                        {
+                                            label = Kora.lang('CornerSelling.total'),
+                                            value = ('$%d'):format(math.floor(deal.total)),
+                                        },
                                     },
                                     actions = {
-                                        { id = 'offer:accept', label = Kora.lang('CornerSelling.accept'), icon = 'Check', variant = 'primary' },
-                                        { id = 'offer:deny', label = Kora.lang('CornerSelling.deny'), icon = 'X', variant = 'destructive' },
+                                        {
+                                            id = 'offer:accept',
+                                            label = Kora.lang('CornerSelling.accept'),
+                                            icon = 'Check',
+                                            variant = 'primary',
+                                        },
+                                        {
+                                            id = 'offer:deny',
+                                            label = Kora.lang('CornerSelling.deny'),
+                                            icon = 'X',
+                                            variant = 'destructive',
+                                        },
                                     },
                                 },
                             },
@@ -90,7 +120,10 @@ local function passChecks(id)
 end
 
 local function endBuyer()
-    if cornerPrompt then Kora.bridge.hideText(cornerPrompt); cornerPrompt = nil end
+    if cornerPrompt then
+        Kora.bridge.hideText(cornerPrompt)
+        cornerPrompt = nil
+    end
     if buyer then
         ClearPedTasks(buyer)
         SetEntityAsMissionEntity(buyer, false, true)
@@ -104,7 +137,11 @@ local function findBuyer()
     if not drugDeal then
         drugDeal = Kora.callback.trigger('kora_drugs:getSellableItem')
     end
-    if not drugDeal then isSelling = false drugDeal = nil return end
+    if not drugDeal then
+        isSelling = false
+        drugDeal = nil
+        return
+    end
     cornerPrompt = Kora.bridge.drawText(Kora.lang('CornerSelling.looking'))
     repeat
         Wait(1000)
@@ -120,19 +157,27 @@ local function findBuyer()
         end
     until buyer ~= nil or not isSelling
     Kora.bridge.updateText(cornerPrompt, Kora.lang('CornerSelling.buyer_found'))
-    if not isSelling then endBuyer() return end
+    if not isSelling then
+        endBuyer()
+        return
+    end
     repeat
         Wait(1000)
         TaskGoToCoordAnyMeans(buyer, GetEntityCoords(PlayerPedId()), 1.0, 0, 0, 0, 0)
     until Kora.distance.entity(buyer, 2.0) or not isSelling
-    if not isSelling then endBuyer() return end
+    if not isSelling then
+        endBuyer()
+        return
+    end
     TaskTurnPedToFaceEntity(buyer, PlayerPedId(), -1)
     exports.kora_target:addEntity(buyer, {
         {
             icon = 'fas fa-handshake',
             label = Kora.lang('CornerSelling.sell_to_buyer'),
             onSelect = function()
-                if isOfferOpen then return end
+                if isOfferOpen then
+                    return
+                end
 
                 isOfferOpen = true
                 local offerBuyer = buyer
@@ -144,13 +189,18 @@ local function findBuyer()
                         ClearPedTasks(offerBuyer)
                         ClearPedTasks(PlayerPedId())
                     end)
-                    TriggerServerEvent('kora_drugs:sellToBuyer', NetworkGetEntityIsNetworked(offerBuyer) and NetworkGetNetworkIdFromEntity(offerBuyer) or 0)
+                    TriggerServerEvent(
+                        'kora_drugs:sellToBuyer',
+                        NetworkGetEntityIsNetworked(offerBuyer) and NetworkGetNetworkIdFromEntity(offerBuyer) or 0
+                    )
                 end
                 endBuyer()
                 drugDeal = nil
-                if isSelling then findBuyer() end
+                if isSelling then
+                    findBuyer()
+                end
             end,
-        }
+        },
     })
 end
 

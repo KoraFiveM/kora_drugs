@@ -16,14 +16,18 @@ end
 local function pickDrugs(name, id)
     Busy = true
     local tbl = pickProgress(name)
-    if Kora.progressbar.start({
-        label = (Settings[name] and Settings[name].progressLabel) or Kora.lang(name .. '.pick.progress') or Kora.lang('Plants.picking'),
-        duration = tbl.time,
-        useWhileDead = false,
-        canCancel = true,
-        disable = tbl.disable,
-        anim = tbl.anim
-    }) then
+    if
+        Kora.progressbar.start({
+            label = (Settings[name] and Settings[name].progressLabel)
+                or Kora.lang(name .. '.pick.progress')
+                or Kora.lang('Plants.picking'),
+            duration = tbl.time,
+            useWhileDead = false,
+            canCancel = true,
+            disable = tbl.disable,
+            anim = tbl.anim,
+        })
+    then
         TriggerServerEvent('kora_drugs:server:pick' .. name, id)
     end
     Busy = false
@@ -31,7 +35,9 @@ end
 
 local function spawnProp(name, id, spot)
     local settings = Settings[name]
-    if not settings or not settings.model then return end
+    if not settings or not settings.model then
+        return
+    end
     local obj = Kora.entities.create(settings.model, spot.coords, { freeze = true, invincible = true })
     exports.kora_target:addEntity(obj, {
         {
@@ -42,15 +48,17 @@ local function spawnProp(name, id, spot)
             end,
             canInteract = function()
                 return not Busy
-            end
-        }
+            end,
+        },
     })
     Objects[name][id] = obj
 end
 
 local function clearType(name)
     for _, obj in pairs(Objects[name] or {}) do
-        if DoesEntityExist(obj) then DeleteEntity(obj) end
+        if DoesEntityExist(obj) then
+            DeleteEntity(obj)
+        end
     end
     Objects[name] = {}
 end
@@ -58,12 +66,16 @@ end
 local function buildType(name)
     clearType(name)
     for id, spot in pairs(Spots[name] or {}) do
-        if not spot.taken then spawnProp(name, id, spot) end
+        if not spot.taken then
+            spawnProp(name, id, spot)
+        end
     end
 end
 
 local function registerType(name)
-    if registered[name] then return end
+    if registered[name] then
+        return
+    end
     registered[name] = true
     Objects[name] = Objects[name] or {}
 
@@ -77,9 +89,13 @@ local function registerType(name)
 
     RegisterNetEvent('kora_drugs:client:plantTaken' .. name, function(id)
         local spot = Spots[name] and Spots[name][id]
-        if spot then spot.taken = true end
+        if spot then
+            spot.taken = true
+        end
         local obj = Objects[name][id]
-        if obj and DoesEntityExist(obj) then DeleteEntity(obj) end
+        if obj and DoesEntityExist(obj) then
+            DeleteEntity(obj)
+        end
         Objects[name][id] = nil
     end)
 end
@@ -114,11 +130,17 @@ CreateThread(function()
         return
     end
     for _, name in ipairs(types) do
-        CreateThread(function() initType(name) end)
+        CreateThread(function()
+            initType(name)
+        end)
     end
 end)
 
 AddEventHandler('onResourceStop', function(res)
-    if res ~= GetCurrentResourceName() then return end
-    for name in pairs(Objects) do clearType(name) end
+    if res ~= GetCurrentResourceName() then
+        return
+    end
+    for name in pairs(Objects) do
+        clearType(name)
+    end
 end)

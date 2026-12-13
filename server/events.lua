@@ -30,7 +30,9 @@ local serverOnly = { CornerSelling = true, Custom = true }
 local function publicDrugs()
     local visible = {}
     for drug, steps in pairs(Drugs) do
-        if not serverOnly[drug] then visible[drug] = steps end
+        if not serverOnly[drug] then
+            visible[drug] = steps
+        end
     end
     return visible
 end
@@ -67,7 +69,9 @@ end
 
 local function entryFromRow(step, row)
     local locations = decodeJson(row.locations, {})
-    if normalizers[step] then locations = normalizers[step](locations) end
+    if normalizers[step] then
+        locations = normalizers[step](locations)
+    end
     return { data = decodeJson(row.data, {}), locations = locations }
 end
 
@@ -104,10 +108,14 @@ end
 
 local function refreshStep(name)
     local drug, step = splitStep(name)
-    if not drug or step == 'pick' then return false end
+    if not drug or step == 'pick' then
+        return false
+    end
 
     local row = dbRow(name)
-    if seen[name] == signature(row) then return false end
+    if seen[name] == signature(row) then
+        return false
+    end
     seen[name] = signature(row)
 
     Drugs[drug] = Drugs[drug] or {}
@@ -122,14 +130,20 @@ end
 
 -- Reloads one step from the database, or every step when no name is given.
 function ReloadEvents(name)
-    if name then return refreshStep(name) end
+    if name then
+        return refreshStep(name)
+    end
 
     local names = {}
-    for known in pairs(seen) do names[known] = true end
+    for known in pairs(seen) do
+        names[known] = true
+    end
     for _, row in ipairs(Kora.sql.query('SELECT `step` FROM `kora_drugs`') or {}) do
         names[row.step] = true
     end
-    for each in pairs(names) do refreshStep(each) end
+    for each in pairs(names) do
+        refreshStep(each)
+    end
 end
 
 exports('ReloadEvents', ReloadEvents)

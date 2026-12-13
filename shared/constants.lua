@@ -1,6 +1,6 @@
 WeedPercents = {
     thc = { min = 10, max = 30 },
-    cbd = { min = 5, max = 20 }
+    cbd = { min = 5, max = 20 },
 }
 
 ProgressDisableOptions = {
@@ -12,6 +12,6 @@ ProgressDisableOptions = {
 
 DefaultProgress = {
     time = 5000,
-    anim = {dict = 'mp_arresting', clip = 'a_uncuff', flag = 17},
-    disable = {move = true, combat = true, car = true}
+    anim = { dict = 'mp_arresting', clip = 'a_uncuff', flag = 17 },
+    disable = { move = true, combat = true, car = true },
 }

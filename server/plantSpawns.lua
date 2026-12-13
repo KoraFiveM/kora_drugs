@@ -40,12 +40,18 @@ end
 local function registerPick(plantType)
     RegisterNetEvent('kora_drugs:server:pick' .. plantType, function(id)
         local src = source
-        if onCooldown(src, 'pick') then return end
+        if onCooldown(src, 'pick') then
+            return
+        end
 
         local plant = Plants[plantType]
         local spot = plant and type(id) == 'number' and plant.locations[id]
-        if not spot or spot.taken then return end
-        if not isNear(src, spot.coords, 3.0) then return end
+        if not spot or spot.taken then
+            return
+        end
+        if not isNear(src, spot.coords, 3.0) then
+            return
+        end
 
         spot.taken = true
         GlobalState[plantType] = plant.locations
@@ -53,7 +59,9 @@ local function registerPick(plantType)
 
         CreateThread(function()
             Wait((plant.data.respawnTime or 1) * 1000)
-            if Plants[plantType] ~= plant then return end
+            if Plants[plantType] ~= plant then
+                return
+            end
             spot.taken = false
             GlobalState[plantType] = plant.locations
             TriggerClientEvent('kora_drugs:client:plantRespawned' .. plantType, -1, id)
@@ -92,7 +100,9 @@ end
 
 local function broadcastReload(plantType)
     local plant = Plants[plantType]
-    if not plant then return end
+    if not plant then
+        return
+    end
     TriggerClientEvent('kora_drugs:client:plantsReload', -1, plantType, plant.data, plant.locations)
 end
 
