@@ -4,7 +4,9 @@ Config = Kora.config.define({
         cacheSeconds = Kora.config.integer(30, {
             label = 'Creator data cache (seconds)',
             description = 'How long the server reuses the data it sends when an admin opens /drugCreator. Any creator save clears it at once. 0 turns the cache off.',
-            min = 0, max = 600, live = true,
+            min = 0,
+            max = 600,
+            live = true,
         }),
         chatSuggestion = Kora.config.boolean(true, {
             label = 'Show /drugCreator in chat suggestions',

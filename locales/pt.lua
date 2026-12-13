@@ -40,7 +40,9 @@ return {
     },
     Crack = {
         enter = {
-            target = 'Entrar no laboratório de crack', icon = 'door-open', progress = 'A cozinhar crack',
+            target = 'Entrar no laboratório de crack',
+            icon = 'door-open',
+            progress = 'A cozinhar crack',
         },
         exit = { target = 'Sair do laboratório de crack', icon = 'door-closed' },
     },
