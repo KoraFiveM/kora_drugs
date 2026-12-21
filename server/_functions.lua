@@ -1,48 +1,66 @@
 -- Helpers shared by every server script. fxmanifest loads this first, and the server/**.lua glob
 -- matches it a second time, so the guard below keeps it from registering things twice.
-if kora_drugsServerFunctionsLoaded then return end
+if kora_drugsServerFunctionsLoaded then
+    return
+end
 kora_drugsServerFunctionsLoaded = true
 
 -- Validation. Anything that comes from a player or from the creator goes through these.
 
 function decodeJson(raw, fallback)
-    if type(raw) ~= 'string' or raw == '' then return fallback end
+    if type(raw) ~= 'string' or raw == '' then
+        return fallback
+    end
     local ok, decoded = pcall(json.decode, raw)
     return ok and type(decoded) == 'table' and decoded or fallback
 end
 
 -- A trimmed string of at most `max` characters, or nil when it is empty or not a string.
 function trim(value, max)
-    if type(value) ~= 'string' or not value:match('%S') then return nil end
+    if type(value) ~= 'string' or not value:match('%S') then
+        return nil
+    end
     return value:match('^%s*(.-)%s*$'):sub(1, max)
 end
 
 -- A number inside [min, max] (rounded down when `whole`), or nil. Rejects NaN.
 function inRange(value, min, max, whole)
     local n = tonumber(value)
-    if not n or n ~= n or n < min or n > max then return nil end
+    if not n or n ~= n or n < min or n > max then
+        return nil
+    end
     return whole and math.floor(n) or n
 end
 
 -- trim() plus a character check. nil = empty, false = it has characters the pattern does not allow.
 function cleanName(value, max, pattern)
     local text = trim(value, max)
-    if not text then return nil end
+    if not text then
+        return nil
+    end
     return text:match(pattern) and text or false
 end
 
 -- { x, y, z } with every part a real number inside +-limit, or nil.
 function cleanVec(value, limit)
-    if type(value) ~= 'table' then return nil end
+    if type(value) ~= 'table' then
+        return nil
+    end
     limit = limit or 10000.0
     local x, y, z = inRange(value.x, -limit, limit), inRange(value.y, -limit, limit), inRange(value.z, -limit, limit)
-    if x and y and z then return { x = x, y = y, z = z } end
+    if x and y and z then
+        return { x = x, y = y, z = z }
+    end
 end
 
 function copyTable(value)
-    if type(value) ~= 'table' then return value end
+    if type(value) ~= 'table' then
+        return value
+    end
     local copy = {}
-    for key, inner in pairs(value) do copy[key] = copyTable(inner) end
+    for key, inner in pairs(value) do
+        copy[key] = copyTable(inner)
+    end
     return copy
 end
 
@@ -52,9 +70,13 @@ function isAdmin(src)
 end
 
 function isNear(src, coords, radius)
-    if not coords then return false end
+    if not coords then
+        return false
+    end
     local x, y, z = tonumber(coords.x), tonumber(coords.y), tonumber(coords.z)
-    if not (x and y and z) then return false end
+    if not (x and y and z) then
+        return false
+    end
     return Kora.distance.player(src, vec3(x, y, z), radius or 5.0)
 end
 
@@ -66,9 +88,17 @@ function onCooldown(src, key)
     if active then
         blocked[key] = blocked[key] or {}
         blocked[key][src] = (blocked[key][src] or 0) + 1
-        Kora.logging.warn('cooldown.blocked', 'Player was stopped by a cooldown', { playerId = src, cooldown = key, count = blocked[key][src] })
+        Kora.logging.warn(
+            'cooldown.blocked',
+            'Player was stopped by a cooldown',
+            { playerId = src, cooldown = key, count = blocked[key][src] }
+        )
         if blocked[key][src] == 5 then
-            Kora.logging.error('cooldown.repeated_abuse', 'Player hit a cooldown 5 times, consider taking action', { playerId = src, cooldown = key })
+            Kora.logging.error(
+                'cooldown.repeated_abuse',
+                'Player hit a cooldown 5 times, consider taking action',
+                { playerId = src, cooldown = key }
+            )
             DropPlayer(src, 'You have hit the "' .. key .. '" cooldown 5 times.')
         end
     end
@@ -78,13 +108,19 @@ end
 function startCooldown(src, key, duration)
     cooldowns[key] = cooldowns[key] or {}
     cooldowns[key][src] = true
-    SetTimeout(duration, function() cooldowns[key][src] = nil end)
+    SetTimeout(duration, function()
+        cooldowns[key][src] = nil
+    end)
 end
 
 AddEventHandler('playerDropped', function()
     local src = source
-    for _, timers in pairs(cooldowns) do timers[src] = nil end
-    for _, counts in pairs(blocked) do counts[src] = nil end
+    for _, timers in pairs(cooldowns) do
+        timers[src] = nil
+    end
+    for _, counts in pairs(blocked) do
+        counts[src] = nil
+    end
 end)
 
 -- The `kora_drugs` table: one row per step ('Cocaine:lab', 'Weed:pick', ...)
@@ -106,11 +142,15 @@ function CachedCreatorData(build)
     end
 
     local now = GetGameTimer()
-    if creatorCache and now - creatorCache.at < seconds * 1000 then return creatorCache.value end
+    if creatorCache and now - creatorCache.at < seconds * 1000 then
+        return creatorCache.value
+    end
 
     local generation = creatorGeneration
     local value, err = build()
-    if value and generation == creatorGeneration then creatorCache = { at = now, value = value } end
+    if value and generation == creatorGeneration then
+        creatorCache = { at = now, value = value }
+    end
     return value, err
 end
 
@@ -122,17 +162,24 @@ end
 -- Inserts the row, or updates it when it already exists. Returns ok, err.
 function dbSave(step, data, locations)
     InvalidateCreatorCache()
-    local function done(...) InvalidateCreatorCache() return ... end
-    if dbRow(step) then
-        return done(Kora.sql.update(
-            'UPDATE `kora_drugs` SET `data` = ?, `locations` = ? WHERE `step` = ?',
-            { json.encode(data), json.encode(locations), step }
-        ))
+    local function done(...)
+        InvalidateCreatorCache()
+        return ...
     end
-    return done(Kora.sql.update(
-        'INSERT INTO `kora_drugs` (`step`, `data`, `locations`) VALUES (?, ?, ?)',
-        { step, json.encode(data), json.encode(locations) }
-    ))
+    if dbRow(step) then
+        return done(
+            Kora.sql.update(
+                'UPDATE `kora_drugs` SET `data` = ?, `locations` = ? WHERE `step` = ?',
+                { json.encode(data), json.encode(locations), step }
+            )
+        )
+    end
+    return done(
+        Kora.sql.update(
+            'INSERT INTO `kora_drugs` (`step`, `data`, `locations`) VALUES (?, ?, ?)',
+            { step, json.encode(data), json.encode(locations) }
+        )
+    )
 end
 
 function dbDelete(step)
@@ -143,12 +190,21 @@ function dbDelete(step)
 end
 
 function hasItems(src, itemList)
-    if #itemList == 0 then return true end
+    if #itemList == 0 then
+        return true
+    end
     local hasAll = true
     for _, item in pairs(itemList) do
         if not Kora.bridge.hasItem(src, item.item, item.amount) then
             hasAll = false
-            Kora.bridge.sendNotify(src, { title = Kora.lang('Drugs.title'), message = Kora.lang('Functions.no_items', item.amount, item.item), type = 'error' })
+            Kora.bridge.sendNotify(
+                src,
+                {
+                    title = Kora.lang('Drugs.title'),
+                    message = Kora.lang('Functions.no_items', item.amount, item.item),
+                    type = 'error',
+                }
+            )
         end
     end
     return hasAll
@@ -156,13 +212,17 @@ end
 
 function craft(src, recipe, meta)
     local give = recipe.give or {}
-    if not hasItems(src, give) then return end
+    if not hasItems(src, give) then
+        return
+    end
     for _, item in pairs(give) do
         if not item.keep and not Kora.bridge.removeItem(src, item.item, item.amount) then
             return
         end
     end
-    if not recipe.receive or not recipe.receive.item then return true end
+    if not recipe.receive or not recipe.receive.item then
+        return true
+    end
     return Kora.bridge.addItem(src, recipe.receive.item, recipe.receive.amount, nil, meta)
 end
 
@@ -175,7 +235,9 @@ function RegisterLabTeleport(name, drug, step)
 
     Kora.callback.register(('kora_drugs:%s:Tele'):format(name), function(source, key)
         local location = lab() and type(key) == 'number' and lab().locations[key]
-        if not (location and isNear(source, location.enter)) then return false end
+        if not (location and isNear(source, location.enter)) then
+            return false
+        end
 
         local old = inside[source] and inside[source].old or GetPlayerRoutingBucket(source)
         inside[source] = { old = old, enter = location.enter, exit = location.exit }
@@ -189,9 +251,13 @@ function RegisterLabTeleport(name, drug, step)
 
         -- Without a session (the resource restarted while they were inside) the first lab is used.
         local exit = session and session.exit or first and first.exit
-        if not isNear(source, exit) then return false end
+        if not isNear(source, exit) then
+            return false
+        end
 
-        if session then SetPlayerRoutingBucket(source, session.old) end
+        if session then
+            SetPlayerRoutingBucket(source, session.old)
+        end
         inside[source] = nil
         return session and session.enter or first and first.enter or false
     end)
@@ -204,11 +270,17 @@ end
 -- Create storage before the other server scripts read it. Examples can be skipped on a fresh install.
 local sqlReady, sqlError = Kora.sql.ready()
 assert(sqlReady, sqlError)
-if Config and Config.storage and Config.storage.exampleData == false then KoraDrugsSchema[1].seed = nil end
+if Config and Config.storage and Config.storage.exampleData == false then
+    KoraDrugsSchema[1].seed = nil
+end
 local reports, schemaError = Kora.sql.ensureTables(KoraDrugsSchema)
 assert(reports ~= nil, schemaError or 'kora_drugs: could not create storage')
 for _, report in ipairs(reports) do
     for _, warning in ipairs(report.warnings or {}) do
-        Kora.logging.warn('schema.warning', 'Schema warning', { table = tostring(report.table), warning = tostring(warning) })
+        Kora.logging.warn(
+            'schema.warning',
+            'Schema warning',
+            { table = tostring(report.table), warning = tostring(warning) }
+        )
     end
 end

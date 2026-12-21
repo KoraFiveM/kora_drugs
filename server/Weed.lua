@@ -3,13 +3,13 @@ local strains = {
     sativa = {
         purple_haze_weed = 'Purple Haze',
         ak47_weed = 'AK-47',
-        amnesia_weed = 'Amnesia'
+        amnesia_weed = 'Amnesia',
     },
     indica = {
         skunk_weed = 'Skunk',
         og_kush_weed = 'OG Kush',
-        blue_dream_weed = 'Blue Dream'
-    }
+        blue_dream_weed = 'Blue Dream',
+    },
 }
 local bagged = {
     purple_haze_weed = 'purple_haze_1g',
@@ -17,7 +17,7 @@ local bagged = {
     amnesia_weed = 'amnesia_1g',
     skunk_weed = 'skunk_1g',
     og_kush_weed = 'og_kush_1g',
-    blue_dream_weed = 'blue_dream_1g'
+    blue_dream_weed = 'blue_dream_1g',
 }
 
 local classificationKeys = {}
@@ -38,7 +38,9 @@ end
 local function findWeedItem(src)
     for _, name in ipairs(allItems) do
         local item = Inventory:GetItemByName(src, name)
-        if item then return item end
+        if item then
+            return item
+        end
     end
 end
 
@@ -51,7 +53,7 @@ local function getWeedData()
         classification = classification,
         grams = math.random(10, 28) .. 'g',
         thc = math.random(WeedPercents.thc.min, WeedPercents.thc.max) .. '%',
-        cbd = math.random(WeedPercents.cbd.min, WeedPercents.cbd.max) .. '%'
+        cbd = math.random(WeedPercents.cbd.min, WeedPercents.cbd.max) .. '%',
     }
 end
 
@@ -59,7 +61,7 @@ local function getNumberFromWeight(weight)
     if not weight then
         return 0
     end
-    return tonumber(weight:match("(%d+)"))
+    return tonumber(weight:match('(%d+)'))
 end
 
 stepHooks['Weed:drying'] = { meta = getWeedData }
@@ -67,11 +69,15 @@ stepHooks['Weed:drying'] = { meta = getWeedData }
 stepHooks['Weed:breakNugs'] = {
     handler = function(src)
         local item = Inventory:GetItemByName(src, 'dried_cola')
-        if not item then return end
+        if not item then
+            return
+        end
 
         local itemName = labelToItem[item.info.strain]
         local weight = getNumberFromWeight(item.info.grams)
-        if not (itemName and weight) then return end
+        if not (itemName and weight) then
+            return
+        end
 
         local info = { cbd = item.info.cbd, thc = item.info.thc }
         if Inventory:RemoveItem(src, 'dried_cola', 1, item.slot) then
@@ -83,12 +89,14 @@ stepHooks['Weed:breakNugs'] = {
 stepHooks['Weed:bagWeed'] = {
     handler = function(src)
         local hasItem = findWeedItem(src)
-        if not hasItem then return end
+        if not hasItem then
+            return
+        end
 
         local receive = { item = bagged[hasItem.name], amount = hasItem.amount }
         local give = {
             { item = hasItem.name, amount = hasItem.amount },
-            { item = 'gram_bag', amount = hasItem.amount }
+            { item = 'gram_bag', amount = hasItem.amount },
         }
         craft(src, { receive = receive, give = give }, { cbd = hasItem.info.cbd, thc = hasItem.info.thc })
     end,
@@ -104,10 +112,21 @@ local jointItem = {
 }
 exports.kora_core:createUseable('rolling_paper', function(src, item)
     local hasItem = findWeedItem(src)
-    if not hasItem then Kora.bridge.sendNotify(src, {title = Kora.lang('Drugs.title'), message = Kora.lang('Drugs.weed_item_to_roll'), type = 'error'}) return end
+    if not hasItem then
+        Kora.bridge.sendNotify(
+            src,
+            { title = Kora.lang('Drugs.title'), message = Kora.lang('Drugs.weed_item_to_roll'), type = 'error' }
+        )
+        return
+    end
     local finished = Kora.callback.trigger(src, 'qb-drugs:client:rolling')
-    if not finished then return end
-    if Inventory:RemoveItem(src, hasItem.name, 1, hasItem.slot) and Inventory:RemoveItem(src, 'rolling_paper', 1, item.slot) then
+    if not finished then
+        return
+    end
+    if
+        Inventory:RemoveItem(src, hasItem.name, 1, hasItem.slot)
+        and Inventory:RemoveItem(src, 'rolling_paper', 1, item.slot)
+    then
         Inventory:AddItem(src, jointItem[hasItem.name], 1, nil, { cbd = hasItem.info.cbd, thc = hasItem.info.thc })
     end
 end)

@@ -23,17 +23,29 @@ function SyncCreatorSuggestion(src, force)
 end
 
 function SyncAllCreatorSuggestions()
-    for _, id in ipairs(GetPlayers()) do SyncCreatorSuggestion(tonumber(id)) end
+    for _, id in ipairs(GetPlayers()) do
+        SyncCreatorSuggestion(tonumber(id))
+    end
 end
 
 -- the chat resource forgets suggestions when it restarts, so its init resends them
-AddEventHandler('chat:init', function() SyncCreatorSuggestion(source, true) end)
-AddEventHandler('kora_core:server:playerLoaded', function(src) SyncCreatorSuggestion(src, true) end)
-AddEventHandler('playerDropped', function() shown[source] = nil end)
+AddEventHandler('chat:init', function()
+    SyncCreatorSuggestion(source, true)
+end)
+AddEventHandler('kora_core:server:playerLoaded', function(src)
+    SyncCreatorSuggestion(src, true)
+end)
+AddEventHandler('playerDropped', function()
+    shown[source] = nil
+end)
 
 AddEventHandler('onResourceStop', function(name)
-    if name ~= GetCurrentResourceName() then return end
-    for src in pairs(shown) do TriggerClientEvent('chat:removeSuggestion', src, suggestion) end
+    if name ~= GetCurrentResourceName() then
+        return
+    end
+    for src in pairs(shown) do
+        TriggerClientEvent('chat:removeSuggestion', src, suggestion)
+    end
 end)
 
 -- covers resource start for players already online, and permission granted or lost later

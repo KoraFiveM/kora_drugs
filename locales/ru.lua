@@ -3,8 +3,8 @@ return {
         title = 'Наркотики',
         need_items = 'Вам нужно: %dx %s.',
         no_sellable_items = 'У вас нет предметов на продажу.',
-        no_weed_to_roll = "У вас нет сушёной марихуаны, чтобы скрутить косяк.",
-        no_weed_to_bag = "У вас нет марихуаны для фасовки.",
+        no_weed_to_roll = 'У вас нет сушёной марихуаны, чтобы скрутить косяк.',
+        no_weed_to_bag = 'У вас нет марихуаны для фасовки.',
         weed_item_to_roll = 'Чтобы скрутить косяк, нужна марихуана.',
     },
     Functions = {
@@ -32,15 +32,29 @@ return {
         exit = { target = 'Выйти из лаборатории марихуаны', icon = 'door-closed' },
     },
     Cocaine = {
-        powder = { target = 'Переработать кокаин', icon = 'flask', progress = 'Переработка кокаина' },
-        cut = { target = 'Разбавить кокаин', icon = 'scissors', progress = 'Разбавление кокаина' },
-        bag = { target = 'Расфасовать кокаин', icon = 'bag', progress = 'Фасовка кокаина' },
+        powder = {
+            target = 'Переработать кокаин',
+            icon = 'flask',
+            progress = 'Переработка кокаина',
+        },
+        cut = {
+            target = 'Разбавить кокаин',
+            icon = 'scissors',
+            progress = 'Разбавление кокаина',
+        },
+        bag = {
+            target = 'Расфасовать кокаин',
+            icon = 'bag',
+            progress = 'Фасовка кокаина',
+        },
         enter = { target = 'Войти в кокаиновую лабораторию', icon = 'door-open' },
         exit = { target = 'Выйти из кокаиновой лаборатории', icon = 'door-closed' },
     },
     Crack = {
         enter = {
-            target = 'Войти в лабораторию крэка', icon = 'door-open', progress = 'Варка крэка',
+            target = 'Войти в лабораторию крэка',
+            icon = 'door-open',
+            progress = 'Варка крэка',
         },
         exit = { target = 'Выйти из лаборатории крэка', icon = 'door-closed' },
     },
